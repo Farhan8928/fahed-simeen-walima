@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Walima Card · Fahed &amp; Simeen</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3ebdd;--ink:#24170f;--ink-soft:#5e4a3a;--maroon:#5a1a1f;--gold:#a8843f;--serif:"Instrument Serif",Georgia,serif;--sans:Manrope,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);position:relative}
+#sky{position:absolute;left:0;top:0;width:1080px;height:1400px}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .26 0 0 0 0 .16 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.label{font-family:var(--sans);font-weight:600;font-size:19px;letter-spacing:.26em;text-transform:uppercase}
+.abs{position:absolute;left:0;right:0;text-align:center}
+.toprow{position:absolute;top:80px;left:80px;right:80px;display:flex;justify-content:space-between;color:rgba(243,235,221,.55)}
+.bism{top:150px;font-family:Amiri,serif;font-size:50px;color:#f1dca4;direction:rtl}
+.mooncap{position:absolute;top:366px;right:40px;width:260px;text-align:center;font-family:var(--sans);font-size:14px;letter-spacing:.18em;text-transform:uppercase;line-height:1.6;color:rgba(243,235,221,.45)}
+.ayah{top:1010px;color:#f1dca4}
+.ayah .ar{font-family:Amiri,serif;font-size:46px;direction:rtl}
+.ayah p{font-style:italic;font-size:34px;color:rgba(243,235,221,.8);margin-top:2px}
+.req{top:1352px;color:var(--ink-soft)}
+.people{position:absolute;top:1420px;left:80px;right:80px;display:grid;grid-template-columns:1fr 1fr;gap:50px}
+.person{border-top:1.5px solid rgba(36,23,15,.25);padding-top:16px}
+.person .label{color:var(--gold);font-size:16px}
+.person h3{font-weight:400;font-size:40px;line-height:1.05;margin-top:8px}
+.person p{font-family:var(--sans);font-size:20px;color:var(--ink-soft);margin-top:6px}
+.person.r{text-align:right}
+.date{position:absolute;top:1615px;left:80px;right:80px;display:flex;align-items:center;justify-content:center;gap:34px}
+.date .s{font-family:var(--sans);font-weight:600;font-size:20px;letter-spacing:.26em;text-transform:uppercase;border-top:1.5px solid rgba(36,23,15,.3);border-bottom:1.5px solid rgba(36,23,15,.3);padding:14px 0;width:270px;text-align:center}
+.date .d{font-size:150px;line-height:.8;color:var(--maroon)}
+.venue{top:1752px}
+.venue .v{font-size:58px;line-height:1}
+.venue .v i{color:var(--maroon)}
+.venue .a{font-family:var(--sans);font-size:21px;color:var(--ink-soft);margin-top:10px}
+.sign{bottom:34px;color:rgba(36,23,15,.45);font-size:15px}
+</style>
+</head>
+<body>
+<canvas id="sky" width="1080" height="1400"></canvas>
+<div class="toprow label"><span>Dawat-e-Walima</span><span>Rajab 1448 AH</span></div>
+<div class="abs bism">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+<div class="mooncap" id="mooncap">The moon on the night<br>of the Walima</div>
+<div class="abs ayah"><div class="ar">وَخَلَقْنَاكُمْ أَزْوَاجًا</div><p>“And We created you in pairs.”</p></div>
+
+<div class="abs req label">request the honour of your presence at their Walima</div>
+<div class="people">
+  <div class="person"><span class="label">The Groom</span><h3>Fahed Abdul Salam Sayyed</h3><p>Son of Mr. Abdul Salam Sayyed</p></div>
+  <div class="person r"><span class="label">The Bride</span><h3>Simeen Zakir Husain Shaikh</h3><p>Daughter of Mr. Zakir Husain Shaikh</p></div>
+</div>
+<div class="date"><div class="s">Saturday</div><div class="d">19</div><div class="s" id="dateR">December 2026</div></div>
+<div class="abs venue"><div class="v">Ekveera <i>Hall</i></div><div class="a">Cheeta Camp, Trombay, Mumbai 400088</div></div>
+<div class="abs sign label">With love &amp; duas · The Sayyed &amp; Shaikh families</div>
+
+<script>
+// Fill in when confirmed, e.g. "8 PM onwards"
+const TIME = "";
+if (TIME) document.getElementById("dateR").textContent = TIME;
+
+let seed=19122026; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+const c=document.getElementById("sky"), x=c.getContext("2d"), W=1080, H=1400;
+
+// night → dawn → paper
+const bg=x.createLinearGradient(0,0,0,H);
+bg.addColorStop(0,"#1b2147"); bg.addColorStop(.35,"#0d1026"); bg.addColorStop(.68,"#0a0b19");
+bg.addColorStop(.82,"#5b3a35"); bg.addColorStop(.9,"#d7b98f"); bg.addColorStop(.97,"#f3ebdd"); bg.addColorStop(1,"#f3ebdd");
+x.fillStyle=bg; x.fillRect(0,0,W,H);
+const hz=x.createRadialGradient(W/2,H*.86,0,W/2,H*.86,W*.75); hz.addColorStop(0,"rgba(255,226,170,.55)"); hz.addColorStop(1,"rgba(255,226,170,0)");
+x.fillStyle=hz; x.fillRect(0,0,W,H);
+
+function glowDot(px,py,r,a,col){
+  const g=x.createRadialGradient(px,py,0,px,py,r*3); g.addColorStop(0,`rgba(${col},${a})`); g.addColorStop(.35,`rgba(${col},${a*.45})`); g.addColorStop(1,`rgba(${col},0)`);
+  x.fillStyle=g; x.beginPath(); x.arc(px,py,r*3,0,7); x.fill();
+}
+x.globalCompositeOperation="lighter";
+// background stars
+for(let i=0;i<520;i++){ const py=rnd()*H*.72; glowDot(rnd()*W,py,.8+Math.pow(rnd(),4)*2.6,.25+rnd()*.5*(1-py/(H*.8)),"255,240,210"); }
+
+// the real moon, 19 Dec 2026 7:30 pm IST
+x.globalCompositeOperation="source-over";
+(function(){
+  const syn=29.530588853, ref=Date.UTC(2000,0,6,18,14), t=Date.UTC(2026,11,19,14,0);
+  const age=(((t-ref)/864e5)%syn+syn)%syn, f=(1-Math.cos(2*Math.PI*age/syn))/2;
+  document.getElementById("mooncap").innerHTML=`The moon on the night<br>of the Walima · ${Math.round(f*100)}% lit`;
+  const R=60, cx=W-170, cy=292;
+  const halo=x.createRadialGradient(cx,cy,R*.8,cx,cy,R*3.2); halo.addColorStop(0,"rgba(255,240,210,.22)"); halo.addColorStop(1,"rgba(255,240,210,0)");
+  x.fillStyle=halo; x.beginPath(); x.arc(cx,cy,R*3.2,0,7); x.fill();
+  x.save(); x.translate(cx,cy);
+  x.beginPath(); x.arc(0,0,R,0,7); x.fillStyle="rgba(150,160,200,.12)"; x.fill();
+  x.beginPath(); x.arc(0,0,R,-Math.PI/2,Math.PI/2,false); const k=2*f-1; x.ellipse(0,0,Math.abs(k)*R,R,0,Math.PI/2,Math.PI*1.5,k<0); x.closePath(); x.clip();
+  const g=x.createRadialGradient(-18,-18,6,0,0,R); g.addColorStop(0,"#fffaf0"); g.addColorStop(.7,"#efe4cb"); g.addColorStop(1,"#d9c9a6"); x.fillStyle=g; x.fillRect(-R,-R,2*R,2*R);
+  [[-11,-20,19,.1],[14,6,22,.09],[-20,22,14,.08],[22,-27,10,.07],[3,35,9,.08]].forEach(([a,b,r,o])=>{const m=x.createRadialGradient(a,b,0,a,b,r);m.addColorStop(0,`rgba(120,105,80,${o*1.6})`);m.addColorStop(1,"rgba(120,105,80,0)");x.fillStyle=m;x.beginPath();x.arc(a,b,r,0,7);x.fill();});
+  x.restore();
+})();
+
+// names written in light
+document.fonts.load('italic 260px "Instrument Serif"').then(()=>{
+  const o=document.createElement("canvas"); o.width=W; o.height=H; const q=o.getContext("2d");
+  q.fillStyle="#fff"; q.textAlign="center"; q.textBaseline="middle";
+  q.font='italic 400 300px "Instrument Serif"'; q.fillText("Fahed",W/2,610);
+  q.font='italic 400 270px "Instrument Serif"'; q.fillText("& Simeen",W/2,850);
+  const d=q.getImageData(0,0,W,H).data, pts=[];
+  for(let y=0;y<H;y+=3) for(let xx=0;xx<W;xx+=3) if(d[(y*W+xx)*4+3]>120) pts.push([xx,y]);
+  x.globalCompositeOperation="lighter";
+  pts.forEach(([px,py])=>{ if(rnd()<.62){ const big=rnd()<.06; glowDot(px+(rnd()-.5)*3,py+(rnd()-.5)*3,big?2.4:1.1+rnd()*.9,big?.9:.55+rnd()*.35, rnd()<.14?"255,190,160":"245,210,140"); } });
+  // a few strays, like sparks leaving the letters
+  for(let i=0;i<160;i++){ const p=pts[Math.floor(rnd()*pts.length)]; glowDot(p[0]+(rnd()-.5)*140,p[1]+(rnd()-.5)*110,.9+rnd()*1.2,.35+rnd()*.4,"245,215,150"); }
+  x.globalCompositeOperation="source-over";
+  document.body.dataset.ready="1";
+});
+</script>
+</body>
+</html>
